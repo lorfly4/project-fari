@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2e9">
+    <title><%= title %> | Cerita Siaga</title>
+    <meta name="description" content="Cerita interaktif untuk belajar bersiap menghadapi bencana.">
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <a class="lewati" href="#konten">Lewati ke isi</a>
+    <header class="site-header">
+      <a class="logo" href="/" aria-label="Cerita Siaga, beranda"><span aria-hidden="true">✦</span> Cerita Siaga</a>
+      <nav aria-label="Navigasi utama">
+        <a href="/cerita">Cerita</a>
+        <a href="/panduan">Panduan</a>
+        <a href="/darurat">Nomor darurat</a>
+      </nav>
+    </header>
+    <main id="konten">
+      <%- include(page, locals) %>
+    </main>
+    <footer class="site-footer">
+      <p>Belajar siaga bersama Rani, Bimo, dan Pipit.</p>
+      <a href="/darurat">Lihat nomor darurat</a>
+    </footer>
+  </body>
+</html>

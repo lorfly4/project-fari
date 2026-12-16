@@ -1,0 +1,12 @@
+<section class="halaman-judul halaman-judul-ringkas">
+  <a class="kembali" href="/cerita">← Semua cerita</a>
+  <p class="label-kecil">Cerita interaktif</p>
+  <h1><%= cerita.judul %></h1>
+  <p><%= cerita.subjudul %></p>
+</section>
+<section class="pemutar-kartu" data-pemutar data-cerita-id="<%= cerita.id %>" aria-label="Pemutar cerita">
+  <div data-tampilan aria-live="polite">
+    <p class="memuat">Menyiapkan cerita…</p>
+  </div>
+</section>
+<script type="module" src="/js/pemutar.js"></script>

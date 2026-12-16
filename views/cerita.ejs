@@ -1,0 +1,17 @@
+<section class="halaman-judul">
+  <p class="label-kecil">Tujuh petualangan</p>
+  <h1>Pilih cerita</h1>
+  <p>Setiap cerita punya tiga bagian dan tiga soal. Coba jawab sampai akhir.</p>
+</section>
+<section class="bagian-konten">
+  <div class="kartu-grid">
+    <% cerita.forEach((item, index) => { %>
+      <a class="kartu-cerita warna-<%= (index % 4) + 1 %>" href="/cerita/<%= item.id %>">
+        <span class="nomor-kartu">0<%= index + 1 %></span>
+        <h2><%= item.judul %></h2>
+        <p><%= item.subjudul %></p>
+        <span class="tautan-kartu">Buka cerita <span aria-hidden="true">→</span></span>
+      </a>
+    <% }) %>
+  </div>
+</section>

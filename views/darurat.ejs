@@ -1,0 +1,14 @@
+<section class="halaman-judul">
+  <p class="label-kecil">Simpan dan ingat</p>
+  <h1>Nomor darurat</h1>
+  <p>Gunakan nomor ini saat membutuhkan bantuan darurat.</p>
+</section>
+<section class="daftar-darurat">
+  <% nomorDarurat.forEach((item) => { %>
+    <article class="kartu-nomor">
+      <span class="ikon-telepon" aria-hidden="true">☎</span>
+      <div><h2><%= item.nomor %></h2><p><%= item.label %></p></div>
+      <a class="tombol tombol-sekunder" href="tel:<%= item.nomor %>" aria-label="Telepon <%= item.nomor %>">Telepon</a>
+    </article>
+  <% }) %>
+</section>

@@ -1,0 +1,23 @@
+<section class="hero">
+  <p class="label-kecil">Belajar sambil berpetualang</p>
+  <h1>Siap menghadapi bencana, satu cerita pada satu waktu.</h1>
+  <p>Ikuti Rani, Bimo, dan Pipit belajar bersiap sebelum, tenang saat, dan hati-hati sesudah bencana.</p>
+  <a class="tombol tombol-utama" href="/cerita">Pilih cerita</a>
+  <div class="hero-burung" aria-hidden="true">🐦</div>
+</section>
+<section class="bagian-konten">
+  <div class="judul-bagian">
+    <div><p class="label-kecil">Petualangan siaga</p><h2>Mulai dari sini</h2></div>
+    <a href="/cerita">Lihat semua cerita <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="kartu-grid">
+    <% cerita.slice(0, 3).forEach((item, index) => { %>
+      <a class="kartu-cerita warna-<%= index + 1 %>" href="/cerita/<%= item.id %>">
+        <span class="nomor-kartu">0<%= index + 1 %></span>
+        <h3><%= item.judul %></h3>
+        <p><%= item.subjudul %></p>
+        <span class="tautan-kartu">Mulai cerita <span aria-hidden="true">→</span></span>
+      </a>
+    <% }) %>
+  </div>
+</section>

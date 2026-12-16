@@ -1,0 +1,17 @@
+<section class="selesai kartu-pusat">
+  <div class="lencana-selesai" aria-hidden="true">✓</div>
+  <p class="label-kecil">Petualangan selesai</p>
+  <h1>Kamu hebat!</h1>
+  <p class="ilustrasi-teks"><%= penutup.animasi %></p>
+  <blockquote><strong><%= penutup.tokoh %> berkata:</strong> “<%= penutup.teks %>”</blockquote>
+  <p>Kamu sudah menyelesaikan cerita <strong><%= cerita.judul %></strong>.</p>
+  <div class="tautan-aksi">
+    <a class="tombol tombol-utama" href="/cerita">Pilih cerita lain</a>
+    <a class="tombol tombol-sekunder" href="/darurat">Ingat nomor darurat</a>
+  </div>
+</section>
+<section class="nomor-ringkas" aria-label="Nomor darurat">
+  <% nomorDarurat.forEach((item) => { %>
+    <p><strong><%= item.nomor %></strong> <%= item.label %></p>
+  <% }) %>
+</section>
