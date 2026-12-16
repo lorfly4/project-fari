@@ -48,6 +48,7 @@ test('helmet memasang header keamanan', async () => {
   const response = await request(app).get('/');
   assert.equal(response.headers['x-content-type-options'], 'nosniff');
   assert.ok(response.headers['content-security-policy']);
+  assert.doesNotMatch(response.headers['content-security-policy'], /upgrade-insecure-requests/);
 });
 
 test('stylesheet tersedia dengan nama jamak dan alias tunggal', async () => {

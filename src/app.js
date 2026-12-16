@@ -11,7 +11,13 @@ const publicDirectory = path.join(currentDirectory, '..', 'public');
 const app = express();
 app.set('view engine', 'ejs');
 app.set('views', path.join(currentDirectory, '..', 'views'));
-app.use(helmet());
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      'upgrade-insecure-requests': null
+    }
+  }
+}));
 app.get('/css/style.css', (request, response) => {
   response.sendFile(path.join(publicDirectory, 'css', 'styles.css'));
 });
@@ -33,14 +39,4 @@ app.use((error, request, response, next) => {
   });
 });
 
-app.use(
-  helmet({
-    contentSecurityPolicy: {
-      useDefaults: true,
-      directives: {
-        'upgrade-insecure-requests': null
-      }
-    }
-  })
-);
 export default app;
