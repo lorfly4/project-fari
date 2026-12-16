@@ -49,3 +49,14 @@ test('helmet memasang header keamanan', async () => {
   assert.equal(response.headers['x-content-type-options'], 'nosniff');
   assert.ok(response.headers['content-security-policy']);
 });
+
+test('stylesheet tersedia dengan nama jamak dan alias tunggal', async () => {
+  const [canonical, alias] = await Promise.all([
+    request(app).get('/css/styles.css'),
+    request(app).get('/css/style.css')
+  ]);
+  assert.equal(canonical.status, 200);
+  assert.equal(alias.status, 200);
+  assert.match(canonical.headers['content-type'], /text\/css/);
+  assert.equal(alias.text, canonical.text);
+});

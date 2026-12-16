@@ -6,12 +6,16 @@ import pages from './routes/pages.js';
 import api from './routes/api.js';
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
+const publicDirectory = path.join(currentDirectory, '..', 'public');
 
 const app = express();
 app.set('view engine', 'ejs');
 app.set('views', path.join(currentDirectory, '..', 'views'));
 app.use(helmet());
-app.use(express.static(path.join(currentDirectory, '..', 'public')));
+app.get('/css/style.css', (request, response) => {
+  response.sendFile(path.join(publicDirectory, 'css', 'styles.css'));
+});
+app.use(express.static(publicDirectory));
 app.use('/api', api);
 app.use(pages);
 app.use((request, response) => {
@@ -29,4 +33,14 @@ app.use((error, request, response, next) => {
   });
 });
 
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      useDefaults: true,
+      directives: {
+        'upgrade-insecure-requests': null
+      }
+    }
+  })
+);
 export default app;
